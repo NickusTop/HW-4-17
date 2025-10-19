@@ -25,12 +25,6 @@ function renderData(imgs) {
   ulImages.insertAdjacentHTML("beforeend", datas);
 }
 
-fetchData().then((imgs) => {
-  console.log(imgs);
-  page ++;
-  renderData(imgs.hits);
-});
-
 function LoadMoreData() {
   buttonLoad.disabled = true;
   fetchData().then((imgs) => {
@@ -42,3 +36,9 @@ function LoadMoreData() {
     }
   });
 }
+
+fetchData().then((imgs) => {
+  console.log(imgs);
+  page ++;
+  renderData(imgs.hits);
+});
